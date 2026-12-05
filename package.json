@@ -6,8 +6,8 @@
 	"description": "A modern, enterprise-grade studio for building, reviewing and governing ontologies on top of NVIDIA Auto Ontology.",
 	"license": "Apache-2.0",
 	"scripts": {
-		"dev": "bunx --bun vite",
-		"build": "tsc -b && bunx --bun vite build",
+		"dev": "bun --bun vite",
+		"build": "tsc -b && bun --bun vite build",
 		"preview": "bun run build && bun run start",
 		"start": "bun server/index.ts",
 		"typecheck": "tsc -b",
