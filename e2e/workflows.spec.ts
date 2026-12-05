@@ -29,7 +29,10 @@ test('ask: streams a scripted answer with a chart and SQL', async ({ page }) => 
 	await expect(page.getByText(/Air cushion machine \(Blue\)/).first()).toBeVisible({ timeout: 20_000 });
 	await expect(page.getByText('Top products by revenue')).toBeVisible();
 	await page.getByRole('button', { name: 'SQL' }).click();
-	await expect(page.locator('.cm-content').last()).toContainText('SUM(il.extendedprice)');
+	// The SQL viewer (CodeMirror) is loaded on demand, which can be slow on a cold CI runner.
+	await expect(page.locator('.cm-content').last()).toContainText('SUM(il.extendedprice)', {
+		timeout: 30_000,
+	});
 	await expect(
 		page.getByRole('navigation', { name: 'Conversations' }).getByText(/Which products bring/),
 	).toBeVisible();
