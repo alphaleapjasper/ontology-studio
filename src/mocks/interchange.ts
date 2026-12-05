@@ -6,7 +6,9 @@ import { databaseOfTable } from './views';
 
 export function exportModel(databaseIds: string[]): ModelDocument {
 	const s = db();
-	const dbs = s.databases.filter((d) => !databaseIds.length || databaseIds.includes(d.id));
+	const dbs = s.databases.filter(
+		(d) => !databaseIds.length || databaseIds.includes(d.id) || databaseIds.includes(d.name),
+	);
 	const dbSet = new Set(dbs.map((d) => d.id));
 	const tables = s.tables.filter((t) => dbSet.has(databaseOfTable(t).id));
 	const tableSet = new Set(tables.map((t) => t.id));

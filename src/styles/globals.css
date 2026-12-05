@@ -255,7 +255,12 @@
 	border-radius: 0.75rem;
 }
 .react-flow__attribution {
-	display: none;
+	background: transparent !important;
+	font-size: 10px;
+	opacity: 0.55;
+}
+.react-flow__attribution a {
+	color: var(--fg-subtle) !important;
 }
 .react-flow__handle {
 	width: 8px;
