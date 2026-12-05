@@ -401,8 +401,8 @@ function TermTable({
 									<span role="cell">
 										<CertBadge value={r.certification as Certification} />
 									</span>
-									<span role="cell" className="min-w-0">
-										<OwnerChip ownerId={r.owner_id} />
+									<span role="cell" className="min-w-0 overflow-hidden pr-2">
+										<OwnerChip ownerId={r.owner_id} className="max-w-full" />
 									</span>
 									<span role="cell" className="flex min-w-0 flex-wrap gap-1 overflow-hidden">
 										<TagList tags={r.tags as never} max={2} />

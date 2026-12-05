@@ -30,15 +30,7 @@ import { cn } from '@/lib/cn';
 import { timeAgo as formatRelative } from '@/lib/format';
 import { spring } from '@/lib/motion';
 import { describeOp, useChangeSet } from './ops';
-import {
-	deleteSnapshot,
-	listSnapshots,
-	type Preview,
-	preview,
-	publish,
-	restoreSnapshot,
-	type Snapshot,
-} from './publish';
+import { deleteSnapshot, listSnapshots, preview, publish, restoreSnapshot, type Snapshot } from './publish';
 
 const toneClass = {
 	add: 'bg-success-soft text-success',
@@ -219,8 +211,9 @@ function PublishDialog({
 		staleTime: Number.POSITIVE_INFINITY,
 	});
 	const run = useMutation({
-		mutationFn: (p: Preview) =>
-			publish(p, ops, label.trim() || `${ops.length} change${ops.length === 1 ? '' : 's'}`),
+		// Re-export and re-apply right before importing, so edits made by others since the preview are not lost.
+		mutationFn: async () =>
+			publish(await preview(ops), ops, label.trim() || `${ops.length} change${ops.length === 1 ? '' : 's'}`),
 		onSuccess: async () => {
 			const n = ops.length;
 			clear();
@@ -257,11 +250,7 @@ function PublishDialog({
 						<Button variant="ghost" onClick={() => onOpenChange(false)}>
 							Cancel
 						</Button>
-						<Button
-							disabled={!pv.data || run.isPending}
-							loading={run.isPending}
-							onClick={() => pv.data && run.mutate(pv.data)}
-						>
+						<Button disabled={!pv.data || run.isPending} loading={run.isPending} onClick={() => run.mutate()}>
 							<Upload /> Publish
 						</Button>
 					</>

@@ -12,24 +12,30 @@ preferred employee email address logon system parameter parameters line1 postal 
 		.filter(Boolean)
 		.sort((a, b) => b.length - a.length);
 
-/** Split lowercase concatenations ("customerpurchaseordernumber") into words. */
+const KNOWN = new Set(WORDS);
+
+/**
+ * Split lowercase concatenations ("customerpurchaseordernumber") into words.
+ * Only splits when the whole string is made of known words (fewest words wins),
+ * so unknown words like "objective" stay intact instead of becoming "Objecti Ve".
+ */
 export function segment(raw: string): string[] {
 	if (raw.includes('_')) return raw.split('_').filter(Boolean);
-	const out: string[] = [];
-	let i = 0;
-	while (i < raw.length) {
-		const w = WORDS.find((word) => raw.startsWith(word, i));
-		if (w) {
-			out.push(w);
-			i += w.length;
-		} else {
-			// absorb unknown chars into the previous token
-			if (out.length) out[out.length - 1] += raw[i];
-			else out.push(raw[i]!);
-			i++;
+	const n = raw.length;
+	const best: (string[] | null)[] = Array(n + 1).fill(null);
+	best[0] = [];
+	for (let i = 0; i < n; i++) {
+		const prev = best[i];
+		if (!prev) continue;
+		for (let j = i + 1; j <= n; j++) {
+			const w = raw.slice(i, j);
+			// Single letters only count as a word at the very start (e.g. "v" for views).
+			if (!KNOWN.has(w) || (w.length === 1 && i > 0)) continue;
+			const cand = [...prev, w];
+			if (!best[j] || cand.length < best[j]!.length) best[j] = cand;
 		}
 	}
-	return out;
+	return best[n] ?? [raw];
 }
 
 const SPECIAL: Record<string, string> = {

@@ -38,6 +38,8 @@ const sections: { title: string; rows: [string, string[]][] }[] = [
 			['Fit to screen', ['F']],
 			['Toggle edit mode', ['M']],
 			['Re-run layout', ['L']],
+			['Path finder', ['P']],
+			['New term (edit mode)', ['N']],
 			['Delete selection (edit mode)', ['⌫']],
 		],
 	},

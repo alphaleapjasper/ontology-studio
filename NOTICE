@@ -1,0 +1,20 @@
+Ontology Studio
+Copyright 2026 The Ontology Studio Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Ontology Studio is a user interface for NVIDIA Auto Ontology
+(https://github.com/NVIDIA/auto-ontology), which is licensed under the
+Apache License, Version 2.0. This project includes, in modified or
+unmodified form, the following material from Auto Ontology:
+
+  - openapi/auto-ontology-api.json: the Auto Ontology HTTP API description
+  - openapi/access.json: the role and permission matrix
+
+Ontology Studio is an independent project. It is not affiliated with,
+endorsed by, or sponsored by NVIDIA Corporation. "NVIDIA" is a trademark
+of NVIDIA Corporation, used here only to identify the upstream project.
+
+The demo dataset is fictional and loosely modelled on the shape of
+Microsoft's Wide World Importers sample database; no data from it is
+included.

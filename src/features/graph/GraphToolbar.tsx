@@ -293,7 +293,6 @@ function FlyTo({ dbId, onFocus }: { dbId: string | null; onFocus: (id: string | 
 	const rf = useReactFlow<FlowNode>();
 	const terms = useSemanticGraph(dbId);
 	const inspect = useUi((s) => s.inspect);
-	useHotkey('/', () => setOpen(true));
 	const visible = open ? rf.getNodes() : [];
 	const visibleIds = new Set(visible.map((n) => n.id));
 	const offCanvas = (terms.data?.nodes ?? []).filter((t) => !visibleIds.has(t.id));
@@ -312,7 +311,7 @@ function FlyTo({ dbId, onFocus }: { dbId: string | null; onFocus: (id: string | 
 	};
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<Tooltip content="Find on canvas" shortcut={['/']}>
+			<Tooltip content="Find on canvas">
 				<PopoverTrigger asChild>
 					<Button variant="ghost" size="sm" className="text-fg-muted">
 						<Search /> <span className="max-sm:hidden">Find…</span>
