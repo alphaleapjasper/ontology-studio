@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" suppressHydrationWarning>
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#0b0b12" />
+		<meta name="description" content="Ontology Studio — build, review and govern your enterprise ontology." />
+		<title>Ontology Studio</title>
+		<script>
+			// Apply the persisted theme before first paint to avoid a flash.
+			(() => {
+				try {
+					const p = JSON.parse(localStorage.getItem('studio-preferences') || '{}').state || {};
+					const t = p.theme || 'system';
+					const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+					document.documentElement.classList.toggle('dark', dark);
+					document.documentElement.dataset.density = p.density || 'comfortable';
+				} catch {}
+			})();
+		</script>
+		<script src="/config.js"></script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@xyflow/react/dist/base.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Design tokens. Every colour is a CSS variable so themes swap without a
+ * rebuild; Tailwind utilities map onto them via @theme inline below.
+ * ------------------------------------------------------------------------- */
+:root {
+	--bg: oklch(0.988 0.002 275);
+	--bg-subtle: oklch(0.972 0.004 275);
+	--surface: oklch(1 0 0);
+	--surface-raised: oklch(1 0 0);
+	--muted: oklch(0.955 0.006 275);
+	--border: oklch(0.915 0.008 275);
+	--border-strong: oklch(0.86 0.012 275);
+	--fg: oklch(0.22 0.02 275);
+	--fg-muted: oklch(0.5 0.018 275);
+	--fg-subtle: oklch(0.64 0.014 275);
+
+	--accent: oklch(0.55 0.21 279);
+	--accent-hover: oklch(0.5 0.21 279);
+	--accent-fg: oklch(0.99 0 0);
+	--accent-soft: oklch(0.95 0.035 279);
+	--accent-soft-fg: oklch(0.45 0.19 279);
+	--ring: oklch(0.6 0.2 279 / 0.55);
+
+	--success: oklch(0.6 0.15 155);
+	--success-soft: oklch(0.95 0.05 155);
+	--warning: oklch(0.72 0.16 70);
+	--warning-soft: oklch(0.96 0.06 85);
+	--danger: oklch(0.58 0.21 25);
+	--danger-soft: oklch(0.95 0.04 25);
+
+	/* Entity palette: one hue per ontology element, used everywhere. */
+	--e-term: oklch(0.56 0.2 292);
+	--e-table: oklch(0.6 0.14 235);
+	--e-view: oklch(0.62 0.12 205);
+	--e-column: oklch(0.55 0.04 260);
+	--e-attribute: oklch(0.6 0.12 175);
+	--e-metric: oklch(0.68 0.15 65);
+	--e-schema: oklch(0.6 0.17 350);
+	--e-database: oklch(0.55 0.17 258);
+	--e-analysis: oklch(0.62 0.13 215);
+	--e-tag: oklch(0.64 0.16 40);
+
+	--shadow-sm: 0 1px 2px oklch(0.2 0.02 275 / 0.06);
+	--shadow-md: 0 1px 2px oklch(0.2 0.02 275 / 0.05), 0 4px 12px -2px oklch(0.2 0.02 275 / 0.08);
+	--shadow-lg: 0 2px 4px oklch(0.2 0.02 275 / 0.04), 0 12px 32px -6px oklch(0.2 0.02 275 / 0.16);
+	--shadow-xl: 0 4px 8px oklch(0.2 0.02 275 / 0.05), 0 24px 64px -12px oklch(0.2 0.02 275 / 0.24);
+
+	--canvas-dot: oklch(0.82 0.01 275);
+	--row-h: 2.5rem;
+	--radius: 0.625rem;
+	color-scheme: light;
+}
+
+.dark {
+	--bg: oklch(0.155 0.008 275);
+	--bg-subtle: oklch(0.175 0.009 275);
+	--surface: oklch(0.19 0.01 275);
+	--surface-raised: oklch(0.215 0.012 275);
+	--muted: oklch(0.24 0.013 275);
+	--border: oklch(0.27 0.013 275);
+	--border-strong: oklch(0.34 0.015 275);
+	--fg: oklch(0.96 0.004 275);
+	--fg-muted: oklch(0.72 0.012 275);
+	--fg-subtle: oklch(0.56 0.012 275);
+
+	--accent: oklch(0.66 0.18 279);
+	--accent-hover: oklch(0.71 0.17 279);
+	--accent-fg: oklch(0.16 0.02 279);
+	--accent-soft: oklch(0.3 0.08 279 / 0.55);
+	--accent-soft-fg: oklch(0.82 0.11 279);
+	--ring: oklch(0.7 0.16 279 / 0.6);
+
+	--success: oklch(0.72 0.15 155);
+	--success-soft: oklch(0.32 0.06 155 / 0.6);
+	--warning: oklch(0.8 0.14 75);
+	--warning-soft: oklch(0.34 0.07 75 / 0.6);
+	--danger: oklch(0.7 0.18 25);
+	--danger-soft: oklch(0.32 0.08 25 / 0.6);
+
+	--e-term: oklch(0.72 0.16 292);
+	--e-table: oklch(0.74 0.12 235);
+	--e-view: oklch(0.76 0.1 205);
+	--e-column: oklch(0.72 0.03 260);
+	--e-attribute: oklch(0.76 0.11 175);
+	--e-metric: oklch(0.8 0.13 70);
+	--e-schema: oklch(0.74 0.14 350);
+	--e-database: oklch(0.72 0.14 258);
+	--e-analysis: oklch(0.76 0.11 215);
+	--e-tag: oklch(0.76 0.13 45);
+
+	--shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+	--shadow-md: 0 1px 2px oklch(0 0 0 / 0.3), 0 4px 12px -2px oklch(0 0 0 / 0.35);
+	--shadow-lg: 0 2px 4px oklch(0 0 0 / 0.3), 0 12px 32px -6px oklch(0 0 0 / 0.5);
+	--shadow-xl: 0 4px 8px oklch(0 0 0 / 0.3), 0 24px 64px -12px oklch(0 0 0 / 0.6);
+	--canvas-dot: oklch(0.32 0.012 275);
+	color-scheme: dark;
+}
+
+[data-density="compact"] {
+	--row-h: 2.125rem;
+}
+
+@theme inline {
+	--font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+	--color-bg: var(--bg);
+	--color-bg-subtle: var(--bg-subtle);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-muted: var(--muted);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-fg: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-subtle: var(--fg-subtle);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-fg: var(--accent-fg);
+	--color-accent-soft: var(--accent-soft);
+	--color-accent-soft-fg: var(--accent-soft-fg);
+	--color-ring: var(--ring);
+	--color-success: var(--success);
+	--color-success-soft: var(--success-soft);
+	--color-warning: var(--warning);
+	--color-warning-soft: var(--warning-soft);
+	--color-danger: var(--danger);
+	--color-danger-soft: var(--danger-soft);
+	--color-e-term: var(--e-term);
+	--color-e-table: var(--e-table);
+	--color-e-view: var(--e-view);
+	--color-e-column: var(--e-column);
+	--color-e-attribute: var(--e-attribute);
+	--color-e-metric: var(--e-metric);
+	--color-e-schema: var(--e-schema);
+	--color-e-database: var(--e-database);
+	--color-e-analysis: var(--e-analysis);
+	--color-e-tag: var(--e-tag);
+
+	--shadow-sm: var(--shadow-sm);
+	--shadow-md: var(--shadow-md);
+	--shadow-lg: var(--shadow-lg);
+	--shadow-xl: var(--shadow-xl);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--animate-shimmer: shimmer 1.6s ease-in-out infinite;
+	--animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+	--animate-spin-slow: spin 2.4s linear infinite;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: -400px 0;
+	}
+	100% {
+		background-position: 400px 0;
+	}
+}
+@keyframes pulse-ring {
+	0% {
+		box-shadow: 0 0 0 0 var(--ring);
+	}
+	80%,
+	100% {
+		box-shadow: 0 0 0 6px transparent;
+	}
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+	html {
+		font-size: 14px;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+	[data-density="compact"] {
+		font-size: 13px;
+	}
+	body {
+		background: var(--bg);
+		color: var(--fg);
+		font-family: var(--font-sans);
+		font-feature-settings: "cv11", "ss01";
+	}
+	::selection {
+		background: var(--accent-soft);
+		color: var(--accent-soft-fg);
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+	code,
+	kbd,
+	pre {
+		font-family: var(--font-mono);
+	}
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) transparent;
+	}
+}
+
+@layer utilities {
+	.skeleton {
+		background: linear-gradient(90deg, var(--muted) 0, var(--bg-subtle) 50%, var(--muted) 100%);
+		background-size: 800px 100%;
+		animation: var(--animate-shimmer);
+	}
+	.dot-grid {
+		background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+		background-size: 20px 20px;
+	}
+	.glass {
+		background: color-mix(in oklab, var(--surface) 82%, transparent);
+		backdrop-filter: blur(14px) saturate(1.4);
+	}
+	.text-balance {
+		text-wrap: balance;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		transition-duration: 0.001ms !important;
+	}
+}
+
+/* React Flow theming */
+.react-flow {
+	--xy-background-color: transparent;
+}
+.react-flow__edge-path {
+	stroke: var(--border-strong);
+}
+.react-flow__minimap {
+	background: var(--surface);
+	border-radius: 0.75rem;
+}
+.react-flow__attribution {
+	display: none;
+}
+.react-flow__handle {
+	width: 8px;
+	height: 8px;
+	border: 2px solid var(--surface);
+	background: var(--accent);
+}
+.react-flow__selection {
+	background: var(--accent-soft);
+	border: 1px dashed var(--accent);
+}
+
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		transform: scale(0.97) translateY(-2px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+@layer utilities {
+	.pop-in {
+		animation: pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+}
