@@ -204,8 +204,10 @@ function AskPage() {
 							<Welcome onAsk={ask} />
 						) : (
 							<div className="space-y-10">
-								{turns.map((t) => (
-									<TurnView key={t.id} turn={t} onRetry={() => ask(t.question)} />
+								{turns.map((t, i) => (
+									// Keyed by position: when a finished live answer is swapped for its saved copy,
+									// the view stays mounted, so an open SQL or data panel stays open.
+									<TurnView key={`${s.c ?? 'new'}-${i}`} turn={t} onRetry={() => ask(t.question)} />
 								))}
 							</div>
 						)}
