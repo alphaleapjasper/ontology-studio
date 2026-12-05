@@ -50,7 +50,7 @@ function CatalogPage() {
 						animate={{ opacity: 1, y: 0 }}
 						exit={{ opacity: 0 }}
 						transition={{ duration: 0.18 }}
-						className="mx-auto w-full max-w-6xl px-6 py-6 lg:px-8"
+						className="@container mx-auto w-full max-w-6xl px-6 py-6 lg:px-8"
 					>
 						{s.table && s.schema ? (
 							<TableView tableId={s.table} schemaId={s.schema} dbId={s.db} />
@@ -297,7 +297,7 @@ function CatalogHome() {
 				</p>
 			</header>
 			{dbs.isLoading ? (
-				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
 					{[0, 1, 2].map((i) => (
 						<Skeleton key={i} className="h-32 rounded-xl" />
 					))}
@@ -318,7 +318,7 @@ function CatalogHome() {
 					variants={stagger()}
 					initial="hidden"
 					animate="show"
-					className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+					className="grid gap-3 @xl:grid-cols-2 @3xl:grid-cols-3"
 				>
 					{dbs.data.map((d) => (
 						<motion.div key={d.id} variants={fadeUp}>
@@ -367,7 +367,7 @@ function DatabaseView({ dbId }: { dbId: string }) {
 				)}
 			</EntityHeader>
 			<h2 className="mt-8 mb-3 font-medium text-fg-muted text-sm">Schemas</h2>
-			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+			<div className="grid gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
 				{schemas.isLoading
 					? [0, 1, 2].map((i) => <Skeleton key={i} className="h-24 rounded-xl" />)
 					: schemas.data?.map((sc) => (
@@ -572,7 +572,7 @@ function TableView({ tableId, schemaId, dbId }: { tableId: string; schemaId: str
 				)}
 			</EntityHeader>
 
-			<div className="mt-6 grid gap-x-8 gap-y-3 rounded-xl border border-border bg-surface p-4 text-sm shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+			<div className="mt-6 grid gap-x-8 gap-y-3 rounded-xl border border-border bg-surface p-4 text-sm shadow-sm @xl:grid-cols-2 @3xl:grid-cols-4">
 				<Fact label="Owner">
 					{t && (
 						<OwnerPicker

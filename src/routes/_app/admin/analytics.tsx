@@ -87,7 +87,7 @@ function AnalyticsPage() {
 					</Button>
 				}
 			/>
-			<div className="mb-4 grid gap-3 sm:grid-cols-3">
+			<div className="mb-4 grid gap-3 @xl:grid-cols-3">
 				<Kpi label="Questions asked" value={formatNumber(total)} />
 				<Kpi
 					label="Answered with SQL (this page)"
@@ -179,7 +179,7 @@ function AnalyticsPage() {
 																	transition={spring.snappy}
 																	className="overflow-hidden"
 																>
-																	<div className="grid gap-4 px-10 py-4 lg:grid-cols-2">
+																	<div className="grid gap-4 px-10 py-4 @3xl:grid-cols-2">
 																		<div>
 																			<div className="mb-1 font-medium text-fg-muted text-xs">Answer</div>
 																			<p className="whitespace-pre-wrap text-sm">{r.response || '—'}</p>

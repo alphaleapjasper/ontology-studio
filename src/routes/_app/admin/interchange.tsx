@@ -61,7 +61,7 @@ function InterchangePage() {
 				title="Import & export"
 				description="Move the semantic model between environments, keep it in version control, or share it with other tools."
 			/>
-			<div className="grid gap-4 lg:grid-cols-2">
+			<div className="grid gap-4 @3xl:grid-cols-2">
 				{canExport && <ExportCard />}
 				{canImport && <ImportCard />}
 			</div>

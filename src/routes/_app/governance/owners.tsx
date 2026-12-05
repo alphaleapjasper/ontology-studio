@@ -63,7 +63,7 @@ function OwnersPage() {
 			<h2 className="mb-3 font-medium text-fg-muted text-sm">Groups</h2>
 			{manage ? (
 				groups.isLoading ? (
-					<div className="grid gap-3 md:grid-cols-2">
+					<div className="grid gap-3 @3xl:grid-cols-2">
 						{[0, 1].map((i) => (
 							<Skeleton key={i} className="h-32 rounded-xl" />
 						))}
@@ -82,7 +82,7 @@ function OwnersPage() {
 						variants={stagger()}
 						initial="hidden"
 						animate="show"
-						className="grid gap-3 md:grid-cols-2"
+						className="grid gap-3 @3xl:grid-cols-2"
 					>
 						{groups.data.map((g) => (
 							<motion.div key={g.id} variants={fadeUp}>

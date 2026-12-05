@@ -427,7 +427,7 @@ function TermTable({
 function CardGrid({ rows }: { rows: Row[] }) {
 	const inspect = useUi((s) => s.inspect);
 	return (
-		<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+		<div className="grid gap-3 @xl:grid-cols-2 @5xl:grid-cols-3 @6xl:grid-cols-4">
 			{rows.map((r, i) => (
 				<motion.button
 					type="button"

@@ -21,11 +21,16 @@ import type { ChartSpec, Step } from './useChat';
 
 /* ---------- Minimal, safe markdown: paragraphs, **bold**, `code`, bullet lists. ---------- */
 function inline(text: string) {
-	return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
+	return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g).map((part, i) =>
 		part.startsWith('**') && part.endsWith('**') ? (
 			<strong key={i} className="font-semibold text-fg">
 				{part.slice(2, -2)}
 			</strong>
+		) : part.length > 2 &&
+			((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) ? (
+			<em key={i} className="text-fg">
+				{part.slice(1, -1)}
+			</em>
 		) : part.startsWith('`') && part.endsWith('`') ? (
 			<code key={i} className="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">
 				{part.slice(1, -1)}
@@ -92,7 +97,8 @@ export function StepTimeline({ steps, streaming }: { steps: Step[]; streaming: b
 						animate={{ height: 'auto', opacity: 1 }}
 						exit={{ height: 0, opacity: 0 }}
 						transition={spring.snappy}
-						className="relative space-y-2 overflow-hidden border-border border-l pl-4"
+						// Markers sit inside the list's padding so the height animation never clips them.
+						className="relative space-y-2.5 overflow-hidden pl-6 before:absolute before:top-2 before:bottom-2 before:left-[0.4375rem] before:w-px before:bg-border before:content-['']"
 					>
 						{steps.map((s, i) => (
 							<motion.li
@@ -104,7 +110,7 @@ export function StepTimeline({ steps, streaming }: { steps: Step[]; streaming: b
 							>
 								<span
 									className={cn(
-										'-left-[1.3rem] absolute top-0.5 grid size-3.5 place-items-center rounded-full border-2 bg-surface',
+										'-left-6 absolute top-[0.1875rem] grid size-3.5 place-items-center rounded-full border-2 bg-surface',
 										s.done ? 'border-success' : 'border-accent',
 									)}
 								>
@@ -265,7 +271,7 @@ function formatValue(v: number, f?: string) {
 export function ChartView({ spec }: { spec: ChartSpec }) {
 	if (spec.kpis?.length)
 		return (
-			<div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+			<div className="grid gap-2 @xl:grid-cols-2 @3xl:grid-cols-3">
 				{spec.kpis.map((k) => (
 					<div key={k.label} className="rounded-lg border border-border bg-bg-subtle p-3">
 						<div className="text-fg-muted text-xs">{k.label}</div>
@@ -288,7 +294,8 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
 	const series = spec.series ?? [];
 	const xKey = spec.x?.key ?? Object.keys(data[0] ?? {})[0] ?? '';
 	if (!data.length || !series.length) return null;
-	const horizontal = spec.type === 'hbar';
+	const longLabels = data.some((d) => String(d[xKey] ?? '').length > 14);
+	const horizontal = spec.type === 'hbar' || (spec.type !== 'line' && spec.type !== 'area' && longLabels);
 	const axis = { stroke: 'var(--fg-subtle)', fontSize: 11, tickLine: false, axisLine: false } as const;
 	const tooltip = (
 		<Tooltip

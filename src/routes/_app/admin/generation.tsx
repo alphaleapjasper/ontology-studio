@@ -82,7 +82,7 @@ function Generation() {
 				}
 			/>
 
-			<div className="grid gap-5">
+			<div className="grid grid-cols-1 gap-5">
 				<Card className="overflow-hidden">
 					{!s ? (
 						<Skeleton className="m-5 h-20" />
@@ -127,7 +127,7 @@ function Generation() {
 					)}
 				</Card>
 
-				<div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+				<div className="grid gap-5 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 					<History items={s?.history} />
 					<Toggles manage={manage} />
 				</div>
@@ -375,7 +375,7 @@ function Flags() {
 				title="Feature flags"
 				description="Turn optional capabilities on or off for everyone."
 			/>
-			<div className="grid gap-5 px-5 pb-5 md:grid-cols-2">
+			<div className="grid gap-5 px-5 pb-5 @2xl:grid-cols-2">
 				{flags.isLoading && <Skeleton className="h-24" />}
 				{[...groups].map(([g, list]) => (
 					<div key={g}>

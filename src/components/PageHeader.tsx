@@ -52,7 +52,13 @@ export function Page({
 	wide?: boolean;
 }) {
 	return (
-		<div className={cn('mx-auto w-full px-6 py-6 lg:px-8', wide ? 'max-w-[1600px]' : 'max-w-6xl', className)}>
+		<div
+			className={cn(
+				'@container mx-auto w-full px-6 py-6 lg:px-8',
+				wide ? 'max-w-[1600px]' : 'max-w-6xl',
+				className,
+			)}
+		>
 			{children}
 		</div>
 	);

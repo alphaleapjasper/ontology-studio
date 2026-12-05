@@ -54,8 +54,12 @@ function Review() {
 		sort_by: 'name',
 		limit: 100,
 	});
-	const items = (list.data?.terms ?? []) as TermListItem[];
-	const total = list.data?.total ?? 0;
+	// Fully certified terms leave the queue at once, without waiting for the list to refetch.
+	const [cleared, setCleared] = useState<Set<string>>(() => new Set());
+	const items = ((list.data?.terms ?? []) as TermListItem[]).filter((t) => !cleared.has(t.id));
+	// Until the list refetches, it still counts terms we've already cleared locally.
+	const stale = (list.data?.terms ?? []).filter((t) => cleared.has(t.id)).length;
+	const total = Math.max(0, (list.data?.total ?? 0) - stale);
 	const [index, setIndex] = useState(0);
 	const [done, setDone] = useState(0);
 	const [editSignal, setEditSignal] = useState(0);
@@ -141,7 +145,7 @@ function Review() {
 			</PageHeader>
 
 			{list.isLoading ? (
-				<div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
+				<div className="grid gap-4 @xl:grid-cols-[13rem_1fr] @4xl:grid-cols-[20rem_1fr]">
 					<Skeleton className="h-[32rem]" />
 					<Skeleton className="h-[32rem]" />
 				</div>
@@ -161,7 +165,7 @@ function Review() {
 					}
 				/>
 			) : (
-				<div className="grid items-start gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+				<div className="grid items-start gap-4 @xl:grid-cols-[13rem_minmax(0,1fr)] @4xl:grid-cols-[20rem_minmax(0,1fr)]">
 					<Card className="overflow-hidden">
 						<div
 							ref={listRef}
@@ -215,7 +219,13 @@ function Review() {
 									editSignal={editSignal}
 									onPrev={prev}
 									onNext={next}
-									onCertified={() => setDone((d) => d + 1)}
+									onCertified={(full) => {
+										setDone((d) => d + 1);
+										// Fully certified: it leaves the list, so the next term slides into place.
+										// Partly certified (no definition yet): stay in the list but move on.
+										if (full) setCleared((c) => new Set(c).add(current.id));
+										else next();
+									}}
 								/>
 							</motion.div>
 						)}
@@ -239,7 +249,7 @@ function ReviewCard({
 	editSignal: number;
 	onPrev: () => void;
 	onNext: () => void;
-	onCertified: () => void;
+	onCertified: (fullyCertified: boolean) => void;
 }) {
 	const term = useTerm(id);
 	const attrs = useTermAttributes(id);
@@ -274,10 +284,16 @@ function ReviewCard({
 					),
 				),
 			]);
-			onCertified();
-			toast.success(`${t.name} certified`, {
-				description: pending.length ? `Including ${pluralize(pending.length, 'attribute')}.` : undefined,
-			});
+			const full = !!t.description;
+			onCertified(full);
+			if (full)
+				toast.success(`${t.name} certified`, {
+					description: pending.length ? `Including ${pluralize(pending.length, 'attribute')}.` : undefined,
+				});
+			else
+				toast(`${t.name} partly certified`, {
+					description: 'Add a definition to certify it fully. Press E to write one.',
+				});
 			await Promise.all([
 				qc.invalidateQueries({ queryKey: qk.terms.all }),
 				qc.invalidateQueries({ queryKey: qk.graph.all }),

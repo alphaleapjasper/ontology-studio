@@ -153,7 +153,7 @@ function ConnectionsPage() {
 				</div>
 			)}
 			{conns.isLoading ? (
-				<div className="grid gap-3 md:grid-cols-2">
+				<div className="grid gap-3 @3xl:grid-cols-2">
 					{[0, 1].map((i) => (
 						<Skeleton key={i} className="h-36 rounded-xl" />
 					))}
@@ -172,7 +172,7 @@ function ConnectionsPage() {
 					variants={stagger()}
 					initial="hidden"
 					animate="show"
-					className="grid gap-3 md:grid-cols-2"
+					className="grid gap-3 @3xl:grid-cols-2"
 				>
 					{conns.data.map((c) => {
 						const t = typeOf(c.connection?.type);

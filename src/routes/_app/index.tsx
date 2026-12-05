@@ -72,7 +72,12 @@ function Overview() {
 
 	return (
 		<Page wide className="max-w-[1400px]">
-			<motion.div variants={stagger(0.05)} initial="hidden" animate="show" className="grid gap-5">
+			<motion.div
+				variants={stagger(0.05)}
+				initial="hidden"
+				animate="show"
+				className="@container grid grid-cols-1 gap-5"
+			>
 				<motion.div variants={fadeUp} className="flex flex-wrap items-end gap-3 pb-1">
 					<div className="flex-1">
 						<h1 className="font-semibold text-2xl tracking-tight">
@@ -99,7 +104,7 @@ function Overview() {
 
 				<GettingStarted />
 
-				<motion.div variants={fadeUp} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+				<motion.div variants={fadeUp} className="grid grid-cols-1 gap-4 @md:grid-cols-2 @4xl:grid-cols-4">
 					<Kpi
 						icon={<BookOpenText />}
 						tone="e-term"
@@ -124,12 +129,12 @@ function Overview() {
 					/>
 				</motion.div>
 
-				<div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-					<motion.div variants={fadeUp} className="grid content-start gap-5">
+				<div className="grid grid-cols-1 gap-5 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+					<motion.div variants={fadeUp} className="grid min-w-0 grid-cols-1 content-start gap-5">
 						<CertificationCard />
 						<ReviewQueue />
 					</motion.div>
-					<motion.div variants={fadeUp} className="grid content-start gap-5">
+					<motion.div variants={fadeUp} className="grid min-w-0 grid-cols-1 content-start gap-5">
 						<GenerationCard />
 						<SourcesCard />
 					</motion.div>
@@ -252,11 +257,15 @@ function GettingStarted() {
 						</div>
 					}
 				/>
-				<ol className="grid gap-px border-border border-t bg-border sm:grid-cols-5">
+				<ol className="grid grid-cols-1 gap-px border-border border-t bg-border @3xl:grid-cols-5">
 					{steps.map((s, i) => (
 						<li
 							key={s.title}
-							className={cn('flex flex-col gap-2 bg-surface p-4', i === nextIdx && 'bg-accent-soft/30')}
+							className={cn(
+								'flex flex-col gap-2 bg-surface p-4',
+								s.done && '@max-3xl:flex-row @max-3xl:items-center @max-3xl:py-2.5',
+								i === nextIdx && 'bg-accent-soft/30',
+							)}
 						>
 							<div className="flex items-center gap-2">
 								<span
@@ -281,7 +290,9 @@ function GettingStarted() {
 							>
 								{s.title}
 							</div>
-							<p className="flex-1 text-fg-muted text-xs leading-relaxed">{s.body}</p>
+							<p className={cn('flex-1 text-fg-muted text-xs leading-relaxed', s.done && '@max-3xl:hidden')}>
+								{s.body}
+							</p>
 							{!s.done && (
 								<Button size="sm" variant={i === nextIdx ? 'primary' : 'secondary'} asChild className="w-fit">
 									<Link to={s.to}>

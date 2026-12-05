@@ -194,7 +194,7 @@ function AskPage() {
 					</Tooltip>
 				</div>
 				<div ref={scroller} className="flex-1 overflow-y-auto">
-					<div className="mx-auto w-full max-w-3xl px-6 pt-10 pb-6">
+					<div className="@container mx-auto w-full max-w-3xl px-6 pt-10 pb-6">
 						{s.c && conv.isLoading ? (
 							<div className="space-y-4">
 								<Skeleton className="ml-auto h-10 w-2/3 rounded-2xl" />
@@ -321,7 +321,7 @@ function Welcome({ onAsk }: { onAsk: (q: string) => void }) {
 				Ask in plain language. Answers use your certified terms and metrics, and always show the SQL behind
 				them.
 			</p>
-			<div className="mt-8 grid gap-2 text-left sm:grid-cols-2">
+			<div className="mt-8 grid gap-2 text-left @xl:grid-cols-2">
 				{STARTERS.map((st, i) => (
 					<motion.button
 						key={st.q}

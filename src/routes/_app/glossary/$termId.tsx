@@ -140,7 +140,7 @@ function TermPage() {
 					</TabsTrigger>
 				</TabsList>
 
-				<TabsContent value="overview" className="grid gap-5 pt-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+				<TabsContent value="overview" className="grid gap-5 pt-5 @3xl:grid-cols-[minmax(0,1fr)_20rem]">
 					<Card className="p-5">
 						<div className="mb-2 flex items-center justify-between">
 							<h2 className="font-medium text-fg-subtle text-xs uppercase tracking-wider">Definition</h2>
@@ -260,7 +260,7 @@ function TermPage() {
 					))}
 				</TabsContent>
 
-				<TabsContent value="relationships" className="grid gap-5 pt-5 md:grid-cols-2">
+				<TabsContent value="relationships" className="grid gap-5 pt-5 @2xl:grid-cols-2">
 					<Card className="p-5">
 						<h2 className="mb-3 font-medium text-sm">Represents tables</h2>
 						{t.tables?.map((tb) => (

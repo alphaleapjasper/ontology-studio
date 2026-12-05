@@ -71,7 +71,7 @@ function ZonesPage() {
 				}
 			/>
 			{zones.isLoading ? (
-				<div className="grid gap-3 md:grid-cols-2">
+				<div className="grid gap-3 @3xl:grid-cols-2">
 					{[0, 1, 2].map((i) => (
 						<Skeleton key={i} className="h-40 rounded-xl" />
 					))}
@@ -90,7 +90,7 @@ function ZonesPage() {
 					variants={stagger()}
 					initial="hidden"
 					animate="show"
-					className="grid gap-3 md:grid-cols-2"
+					className="grid gap-3 @3xl:grid-cols-2"
 				>
 					{zones.data.map((z) => {
 						const items = itemsOf(z);

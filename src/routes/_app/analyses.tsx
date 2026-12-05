@@ -98,7 +98,7 @@ function AnalysesPage() {
 					/>
 				)}
 			</PageHeader>
-			<div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
+			<div className="grid gap-4 @3xl:grid-cols-[22rem_1fr]">
 				<Card className="flex max-h-[calc(100vh-16rem)] min-h-80 flex-col overflow-hidden">
 					<div className="border-border border-b p-2">
 						<SearchInput value={q} onChange={setQ} placeholder="Filter analyses…" className="h-8" />
