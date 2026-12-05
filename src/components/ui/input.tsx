@@ -18,7 +18,6 @@ export function Textarea({ className, ...props }: React.ComponentProps<'textarea
 }
 
 export function Label({ className, ...props }: React.ComponentProps<'label'>) {
-	// biome-ignore lint/a11y/noLabelWithoutControl: generic label primitive; callers pass htmlFor or wrap a control.
 	return <label className={cn('font-medium text-[0.8125rem] text-fg', className)} {...props} />;
 }
 

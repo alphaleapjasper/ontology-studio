@@ -50,7 +50,7 @@ export function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNa
 								initial={{ opacity: 0, height: 0 }}
 								animate={{ opacity: 1, height: 'auto' }}
 								exit={{ opacity: 0, height: 0 }}
-								className="px-2.5 pb-1 font-medium text-[0.6875rem] text-fg-subtle uppercase tracking-wider"
+								className="px-2.5 pb-1 font-medium text-[0.6875rem] text-fg-muted uppercase tracking-wider"
 							>
 								{g.label}
 							</motion.div>

@@ -231,12 +231,12 @@ function TreeRow({
 					onClick={onToggle}
 					aria-label={open ? `Collapse ${label}` : `Expand ${label}`}
 					aria-expanded={open}
-					className="grid size-5 shrink-0 place-items-center rounded hover:bg-border/60"
+					className="grid size-7 shrink-0 place-items-center rounded-md hover:bg-border/60"
 				>
 					<ChevronRight className={cn('size-3.5 transition-transform duration-150', open && 'rotate-90')} />
 				</button>
 			) : (
-				<span className="w-5 shrink-0" />
+				<span className="w-7 shrink-0" />
 			)}
 			<Link
 				to="/catalog"

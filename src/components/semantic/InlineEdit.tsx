@@ -103,7 +103,7 @@ export function InlineEdit({
 				setDraft(value ?? '');
 				set(true);
 			}}
-			aria-label={disabled ? undefined : `Edit ${label}`}
+			title={disabled ? undefined : `Edit ${label}`}
 			className={cn(
 				'group -mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-md px-1.5 py-0.5 text-left outline-none transition-colors enabled:hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default',
 				className,
@@ -118,6 +118,7 @@ export function InlineEdit({
 			>
 				{value || placeholder}
 			</span>
+			{!disabled && <span className="sr-only">(edit {label})</span>}
 			{!disabled && (
 				<Pencil className="mt-1 size-3.5 shrink-0 text-fg-subtle opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
 			)}

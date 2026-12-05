@@ -320,7 +320,6 @@ function TermTable({
 	return (
 		<div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-xs">
 			<div role="table" aria-label="Terms" aria-rowcount={total} className="min-w-[60rem]">
-				{/* biome-ignore lint/a11y/useFocusableInteractive: header row is not interactive */}
 				<div
 					role="row"
 					className={cn(
@@ -328,20 +327,22 @@ function TermTable({
 						'h-10 border-border border-b bg-bg-subtle px-4 font-medium text-fg-muted text-xs',
 					)}
 				>
-					<Checkbox
-						aria-label="Select all"
-						checked={all ? true : some ? 'indeterminate' : false}
-						onCheckedChange={() => setSelected(all ? new Set() : new Set(rows.map((r) => r.id)))}
-					/>
-					<span>Term</span>
-					<span>Status</span>
-					<span>Owner</span>
-					<span>Tags & zones</span>
-					<span>Model</span>
-					<span>Schemas</span>
+					<span role="columnheader" className="flex items-center">
+						<Checkbox
+							aria-label="Select all"
+							checked={all ? true : some ? 'indeterminate' : false}
+							onCheckedChange={() => setSelected(all ? new Set() : new Set(rows.map((r) => r.id)))}
+						/>
+					</span>
+					<span role="columnheader">Term</span>
+					<span role="columnheader">Status</span>
+					<span role="columnheader">Owner</span>
+					<span role="columnheader">Tags & zones</span>
+					<span role="columnheader">Model</span>
+					<span role="columnheader">Schemas</span>
 				</div>
 				<div ref={parent} className="max-h-[calc(100dvh-17rem)] min-h-64 overflow-y-auto" role="rowgroup">
-					<div style={{ height: v.getTotalSize(), position: 'relative' }}>
+					<div role="presentation" style={{ height: v.getTotalSize(), position: 'relative' }}>
 						{items.map((it) => {
 							const r = rows[it.index]!;
 							const isSel = selected.has(r.id);
@@ -379,7 +380,7 @@ function TermTable({
 										(active === r.id || isSel) && 'bg-accent-soft/40 hover:bg-accent-soft/50',
 									)}
 								>
-									<span onClick={(e) => e.stopPropagation()}>
+									<span role="cell" className="flex items-center" onClick={(e) => e.stopPropagation()}>
 										<Checkbox
 											aria-label={`Select ${r.name}`}
 											checked={isSel}
@@ -391,24 +392,26 @@ function TermTable({
 											}}
 										/>
 									</span>
-									<span className="min-w-0">
+									<span role="cell" className="min-w-0">
 										<span className="block truncate font-medium text-fg text-sm">{r.name}</span>
 										<span className="block truncate text-fg-muted text-xs">
 											{r.description || <em className="text-fg-subtle">No description</em>}
 										</span>
 									</span>
-									<span>
+									<span role="cell">
 										<CertBadge value={r.certification as Certification} />
 									</span>
-									<OwnerChip ownerId={r.owner_id} className="min-w-0" />
-									<span className="flex min-w-0 flex-wrap gap-1 overflow-hidden">
+									<span role="cell" className="min-w-0">
+										<OwnerChip ownerId={r.owner_id} />
+									</span>
+									<span role="cell" className="flex min-w-0 flex-wrap gap-1 overflow-hidden">
 										<TagList tags={r.tags as never} max={2} />
 										<ZoneChips zones={r.zones} max={1} />
 									</span>
-									<span className="text-fg-muted text-xs tabular-nums">
+									<span role="cell" className="text-fg-muted text-xs tabular-nums">
 										{r.attrs} attrs · {r.metrics} metrics
 									</span>
-									<span className="truncate text-fg-muted text-xs">
+									<span role="cell" className="truncate text-fg-muted text-xs">
 										{(r.schema_names as string[] | undefined)?.join(', ')}
 									</span>
 								</div>

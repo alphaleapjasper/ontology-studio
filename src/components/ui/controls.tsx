@@ -248,16 +248,19 @@ export function Progress({
 	value,
 	className,
 	tone = 'accent',
+	label = 'Progress',
 }: {
 	value: number;
 	className?: string;
 	tone?: 'accent' | 'success';
+	label?: string;
 }) {
 	return (
 		<div
 			className={cn('h-1.5 w-full overflow-hidden rounded-full bg-muted', className)}
 			role="progressbar"
-			aria-valuenow={value}
+			aria-label={label}
+			aria-valuenow={Math.round(value)}
 			aria-valuemin={0}
 			aria-valuemax={100}
 		>

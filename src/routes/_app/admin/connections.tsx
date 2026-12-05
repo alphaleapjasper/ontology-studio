@@ -74,7 +74,7 @@ const TYPES: SourceType[] = [
 	{
 		id: 'snowflake',
 		label: 'Snowflake',
-		color: '#29b5e8',
+		color: '#1777a6',
 		fields: [
 			{ key: 'account', label: 'Account', placeholder: 'acme-analytics' },
 			{ key: 'warehouse', label: 'Warehouse', placeholder: 'COMPUTE_WH' },
@@ -93,7 +93,7 @@ const TYPES: SourceType[] = [
 	{
 		id: 'databricks',
 		label: 'Databricks',
-		color: '#ff3621',
+		color: '#c42b17',
 		fields: [
 			{ key: 'host', label: 'Server hostname', placeholder: 'adb-123.azuredatabricks.net' },
 			{ key: 'http_path', label: 'HTTP path', placeholder: '/sql/1.0/warehouses/abc' },
@@ -104,7 +104,7 @@ const TYPES: SourceType[] = [
 	{
 		id: 'bigquery',
 		label: 'BigQuery',
-		color: '#4285f4',
+		color: '#2563c9',
 		fields: [
 			{ key: 'project_id', label: 'Project ID', placeholder: 'acme-data' },
 			{ key: 'database', label: 'Dataset', placeholder: 'analytics' },

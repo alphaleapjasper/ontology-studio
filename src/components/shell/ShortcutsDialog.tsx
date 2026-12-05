@@ -57,7 +57,7 @@ export function ShortcutsDialog() {
 				<div className="grid gap-x-8 gap-y-5 pb-2 sm:grid-cols-2">
 					{sections.map((s) => (
 						<section key={s.title}>
-							<h3 className="mb-2 font-medium text-fg-subtle text-xs uppercase tracking-wider">{s.title}</h3>
+							<h3 className="mb-2 font-medium text-fg-muted text-xs uppercase tracking-wider">{s.title}</h3>
 							<dl className="grid gap-1.5">
 								{s.rows.map(([label, keys]) => (
 									<div key={label} className="flex items-center justify-between gap-3 text-sm">

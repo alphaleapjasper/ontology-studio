@@ -116,6 +116,7 @@ function Review() {
 					<Progress
 						value={sessionTotal ? (done / sessionTotal) * 100 : 0}
 						tone="success"
+						label="Review progress"
 						className="max-w-md flex-1"
 					/>
 					<span className="text-fg-muted text-sm tabular-nums">
@@ -190,7 +191,7 @@ function Review() {
 									)}
 									<span className="relative min-w-0 flex-1">
 										<span className="block truncate font-medium text-sm">{t.name}</span>
-										<span className="block truncate text-xs opacity-75">
+										<span className="block truncate text-fg-muted text-xs">
 											{(t.schema_names as string[] | undefined)?.join(', ')}
 										</span>
 									</span>

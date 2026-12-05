@@ -1022,6 +1022,14 @@ export function commit() {
 	}, 250);
 }
 
+// Flush a pending save when the tab is hidden or reloaded, so quick reloads never lose edits.
+if (typeof window !== 'undefined')
+	window.addEventListener('pagehide', () => {
+		if (!persistEnabled.value || !saveTimer) return;
+		clearTimeout(saveTimer);
+		set(KEY, state).catch(() => {});
+	});
+
 export async function resetDb() {
 	state = createSeed();
 	if (persistEnabled.value) await del(KEY).catch(() => {});

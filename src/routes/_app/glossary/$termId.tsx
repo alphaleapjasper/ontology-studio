@@ -82,14 +82,15 @@ function TermPage() {
 					</span>
 					<div className="min-w-0 flex-1">
 						<div className="flex items-center gap-2">
-							<InlineEdit
-								label="term name"
-								value={t.name}
-								disabled={!editable}
-								onSave={(name) => save(t, { name }, 'Term renamed')}
-								textClassName="font-semibold text-2xl tracking-tight"
-								className="max-w-xl"
-							/>
+							<h1 className="min-w-0 max-w-xl">
+								<InlineEdit
+									label="term name"
+									value={t.name}
+									disabled={!editable}
+									onSave={(name) => save(t, { name }, 'Term renamed')}
+									textClassName="font-semibold text-2xl tracking-tight"
+								/>
+							</h1>
 							<CertifyToggle
 								label="name"
 								certified={t.name_certified}

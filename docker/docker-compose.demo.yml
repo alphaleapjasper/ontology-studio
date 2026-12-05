@@ -1,0 +1,11 @@
+# Demo mode: sample data in the browser, no backend. http://localhost:8080
+services:
+  studio:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: ontology-studio:local
+    environment:
+      STUDIO_MODE: demo
+    ports:
+      - "${STUDIO_PORT:-8080}:8080"

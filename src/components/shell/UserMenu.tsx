@@ -25,10 +25,10 @@ export function Avatar({
 	return (
 		<span
 			aria-hidden="true"
-			className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent to-[oklch(0.68_0.17_220)] font-semibold text-white ${className}`}
-		>
-			{initials(name)}
-		</span>
+			// Initials are decorative: drawn with CSS so they never compete with the button's accessible name.
+			data-initials={initials(name)}
+			className={`grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent to-[oklch(0.68_0.17_220)] font-semibold text-white after:content-[attr(data-initials)] ${className}`}
+		/>
 	);
 }
 

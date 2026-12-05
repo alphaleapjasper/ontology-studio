@@ -10,6 +10,7 @@ import type { Zone } from '@/api/types';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { EmptyState } from '@/components/EmptyState';
 import { Page, PageHeader } from '@/components/PageHeader';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, Skeleton } from '@/components/ui/card';
 import { Switch } from '@/components/ui/controls';
@@ -97,17 +98,20 @@ function ZonesPage() {
 							<motion.div key={z.id} variants={fadeUp}>
 								<Card
 									className={cn(
-										'relative h-full overflow-hidden p-4 pl-5 transition-opacity',
-										z.enabled === false && 'opacity-60',
+										'relative h-full overflow-hidden p-4 pl-5 transition-colors',
+										z.enabled === false && 'bg-bg-subtle shadow-none',
 									)}
 								>
 									<span
-										className="absolute inset-y-0 left-0 w-1"
+										className={cn('absolute inset-y-0 left-0 w-1', z.enabled === false && 'opacity-40')}
 										style={{ background: z.color ?? 'var(--accent)' }}
 									/>
 									<div className="flex items-start gap-3">
 										<div className="min-w-0 flex-1">
-											<h2 className="font-semibold">{z.name}</h2>
+											<h2 className="flex items-center gap-2 font-semibold">
+												{z.name}
+												{z.enabled === false && <Badge>Off</Badge>}
+											</h2>
 											<p className="mt-0.5 line-clamp-2 text-fg-muted text-sm">
 												{z.description || 'No description.'}
 											</p>
@@ -488,7 +492,7 @@ function PickerNode({
 						aria-label={open ? 'Collapse' : 'Expand'}
 						aria-expanded={open}
 						onClick={() => setOpen(!open)}
-						className="grid size-5 place-items-center rounded text-fg-muted hover:bg-border/60"
+						className="grid size-6 place-items-center rounded text-fg-muted hover:bg-border/60"
 					>
 						<ChevronRight className={cn('size-3.5 transition-transform', open && 'rotate-90')} />
 					</button>

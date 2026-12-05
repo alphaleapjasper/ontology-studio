@@ -1,0 +1,29 @@
+# Ontology Studio in front of an Auto Ontology deployment.
+#
+#   1. Bring up Auto Ontology using its own compose file (see https://github.com/NVIDIA/auto-ontology),
+#      and set its APP_URL to the Studio address below (http://localhost:8080 by default).
+#   2. docker compose -f docker/docker-compose.yml up --build
+#
+# The Studio container joins the upstream network so it can reach the web app by service name.
+# Adjust `UPSTREAM_URL` and the network name to match your Auto Ontology deployment.
+
+services:
+  studio:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: ontology-studio:local
+    environment:
+      STUDIO_MODE: live
+      UPSTREAM_URL: ${UPSTREAM_URL:-http://web:3000}
+      STUDIO_ENVIRONMENT_LABEL: ${STUDIO_ENVIRONMENT_LABEL:-}
+    ports:
+      - "${STUDIO_PORT:-8080}:8080"
+    networks:
+      - auto-ontology
+    restart: unless-stopped
+
+networks:
+  auto-ontology:
+    name: ${AUTO_ONTOLOGY_NETWORK:-auto-ontology_default}
+    external: true
