@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
+import { MotionConfig } from 'motion/react';
 import { Toaster } from 'sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { usePreferences } from '@/lib/preferences';
@@ -13,9 +14,11 @@ function Root() {
 	const reduceMotion = usePreferences((s) => s.reduceMotion);
 	return (
 		<TooltipProvider delayDuration={300} skipDelayDuration={150}>
-			<div data-reduce-motion={reduceMotion || undefined} className="contents">
-				<Outlet />
-			</div>
+			<MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+				<div data-reduce-motion={reduceMotion || undefined} className="contents">
+					<Outlet />
+				</div>
+			</MotionConfig>
 			<Toaster
 				theme={theme}
 				position="bottom-right"

@@ -297,3 +297,12 @@
 		transform: translateX(300%);
 	}
 }
+
+/* "Reduce motion" preference: stop CSS transitions and animations everywhere, portals included. */
+html:has([data-reduce-motion]) *,
+html:has([data-reduce-motion]) *::before,
+html:has([data-reduce-motion]) *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+}
