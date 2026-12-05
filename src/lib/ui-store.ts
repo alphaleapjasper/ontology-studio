@@ -5,6 +5,8 @@ export type InspectorKind = 'term' | 'table' | 'column' | 'column-attribute' | '
 export interface InspectorTarget {
 	kind: InspectorKind;
 	id: string;
+	/** Optional parent ids the caller already knows (schemaId for tables, tableId for columns, termId for attributes). */
+	hint?: { schemaId?: string; tableId?: string; termId?: string };
 }
 
 interface UiState {

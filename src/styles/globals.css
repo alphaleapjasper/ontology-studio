@@ -283,3 +283,12 @@
 		animation: pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 }
+
+@keyframes shimmer-bar {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(300%);
+	}
+}

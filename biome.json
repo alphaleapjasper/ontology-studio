@@ -36,7 +36,9 @@
         "noSvgWithoutTitle": "off",
         "useKeyWithClickEvents": "off",
         "noStaticElementInteractions": "off",
-        "useSemanticElements": "off"
+        "useSemanticElements": "off",
+        "noAutofocus": "off",
+        "noLabelWithoutControl": "off"
       },
       "suspicious": {
         "noArrayIndexKey": "off",

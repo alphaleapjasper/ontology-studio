@@ -116,7 +116,22 @@ export function CommandPalette() {
 																close();
 																if (h.type === 'Term')
 																	navigate({ to: '/glossary/$termId', params: { termId: h.id } });
-																else if (kind) inspect({ kind, id: h.id });
+																else if (kind)
+																	inspect({
+																		kind,
+																		id: h.id,
+																		hint: {
+																			schemaId:
+																				kind === 'table' || kind === 'view'
+																					? (h.parent_id ?? undefined)
+																					: undefined,
+																			tableId: kind === 'column' ? (h.parent_id ?? undefined) : undefined,
+																			termId:
+																				kind === 'column-attribute' || kind === 'sql-attribute'
+																					? (h.parent_id ?? undefined)
+																					: undefined,
+																		},
+																	});
 																else navigate({ to: '/catalog', search: { node: h.id } as never });
 															}}
 														>

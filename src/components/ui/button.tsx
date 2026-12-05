@@ -29,7 +29,7 @@ export const buttonVariants = cva(
 				'icon-xs': 'size-6 rounded-sm [&_svg]:size-3.5',
 			},
 		},
-		defaultVariants: { variant: 'secondary', size: 'md' },
+		defaultVariants: { variant: 'primary', size: 'md' },
 	},
 );
 
