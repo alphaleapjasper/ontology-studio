@@ -1,6 +1,16 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { Check, Keyboard, KeyRound, LogOut, Monitor, Moon, SlidersHorizontal, Sun } from 'lucide-react';
+import {
+	BookOpen,
+	Check,
+	Keyboard,
+	KeyRound,
+	LogOut,
+	Monitor,
+	Moon,
+	SlidersHorizontal,
+	Sun,
+} from 'lucide-react';
 import { authApi, useUser } from '@/api/hooks/session';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -13,6 +23,7 @@ import {
 } from '@/components/ui/menu';
 import { initials } from '@/lib/format';
 import { type Theme, usePreferences } from '@/lib/preferences';
+import { guideUrl } from '@/lib/runtime-config';
 import { useUi } from '@/lib/ui-store';
 
 export function Avatar({
@@ -89,6 +100,11 @@ export function UserMenu() {
 				</DropdownMenuItem>
 				<DropdownMenuItem onSelect={() => setShortcutsOpen(true)} shortcut="?">
 					<Keyboard /> Keyboard shortcuts
+				</DropdownMenuItem>
+				<DropdownMenuItem asChild>
+					<a href={guideUrl()} target="_blank" rel="noreferrer">
+						<BookOpen /> Beginner's guide
+					</a>
 				</DropdownMenuItem>
 				<DropdownMenuSeparator />
 				<DropdownMenuItem

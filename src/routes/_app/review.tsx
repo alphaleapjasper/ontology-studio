@@ -15,11 +15,12 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { api, unwrap } from '@/api/client';
 import { useOwners } from '@/api/hooks/governance';
-import { useTerm, useTermAttributes, useTerms } from '@/api/hooks/terms';
+import { useTerm, useTermAttributes, useTermMetrics, useTerms } from '@/api/hooks/terms';
 import { qk } from '@/api/keys';
 import type { Certification, TermListItem } from '@/api/types';
 import { EmptyState } from '@/components/EmptyState';
 import { FacetFilter } from '@/components/FacetFilter';
+import { HelpLink } from '@/components/HelpLink';
 import { Page, PageHeader } from '@/components/PageHeader';
 import { CertBadge } from '@/components/semantic/CertBadge';
 import { CertifyToggle, InlineEdit } from '@/components/semantic/InlineEdit';
@@ -91,7 +92,12 @@ function Review() {
 			<PageHeader
 				icon={<CheckCheck />}
 				title="Review"
-				description="Check what generation drafted and certify it. Certified semantics are protected from being overwritten by the next run."
+				description={
+					<>
+						Check what generation drafted and certify it. Certified semantics are protected from being
+						overwritten by the next run. <HelpLink page="Reviewing-and-Certifying">How to review</HelpLink>
+					</>
+				}
 				actions={
 					<div className="flex items-center gap-2">
 						<FacetFilter
@@ -253,6 +259,7 @@ function ReviewCard({
 }) {
 	const term = useTerm(id);
 	const attrs = useTermAttributes(id);
+	const metrics = useTermMetrics(id);
 	const qc = useQueryClient();
 	const canEdit = useCanEdit();
 	const saveTerm = useTermSave();
@@ -284,7 +291,9 @@ function ReviewCard({
 					),
 				),
 			]);
-			const full = !!t.description;
+			// Metrics are SQL and are certified one by one, by someone who can check the calculation.
+			const openMetrics = (metrics.data ?? []).filter((m) => !m.certified).length;
+			const full = !!t.description && openMetrics === 0;
 			onCertified(full);
 			if (full)
 				toast.success(`${t.name} certified`, {
@@ -292,7 +301,9 @@ function ReviewCard({
 				});
 			else
 				toast(`${t.name} partly certified`, {
-					description: 'Add a definition to certify it fully. Press E to write one.',
+					description: !t.description
+						? 'Add a definition to certify it fully. Press E to write one.'
+						: `${pluralize(openMetrics, 'metric')} still to check. Open the term to certify each calculation.`,
 				});
 			await Promise.all([
 				qc.invalidateQueries({ queryKey: qk.terms.all }),

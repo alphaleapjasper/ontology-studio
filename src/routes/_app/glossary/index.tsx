@@ -20,6 +20,7 @@ import { qk } from '@/api/keys';
 import type { Certification, TermListItem } from '@/api/types';
 import { EmptyState } from '@/components/EmptyState';
 import { FacetFilter, SearchInput } from '@/components/FacetFilter';
+import { HelpLink } from '@/components/HelpLink';
 import { Page, PageHeader } from '@/components/PageHeader';
 import { CertBadge, certificationOptions } from '@/components/semantic/CertBadge';
 import { OwnerChip } from '@/components/semantic/OwnerPicker';
@@ -125,7 +126,12 @@ function Glossary() {
 			<PageHeader
 				icon={<BookOpenText />}
 				title="Glossary"
-				description="The business terms your organisation agrees on, with the attributes and metrics behind each one."
+				description={
+					<>
+						The business terms your organisation agrees on, with the attributes and metrics behind each one.{' '}
+						<HelpLink page="Key-Ideas">What's a term?</HelpLink>
+					</>
+				}
 				actions={
 					stats.data && (
 						<div className="flex items-center gap-4 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm shadow-xs">

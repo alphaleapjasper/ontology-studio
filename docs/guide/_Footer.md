@@ -1,0 +1,1 @@
+Something unclear or out of date? [Open an issue](https://github.com/alphaleapjasper/ontology-studio/issues/new?labels=documentation&title=Guide%3A%20) and tell us which page. · [Back to the start](Home.md)

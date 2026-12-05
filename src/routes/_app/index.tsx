@@ -28,6 +28,7 @@ import { useSemanticGraph } from '@/api/hooks/graph';
 import { usePermission, useUser } from '@/api/hooks/session';
 import { fetchTerms, useTermStats } from '@/api/hooks/terms';
 import type { TermListItem } from '@/api/types';
+import { HelpLink } from '@/components/HelpLink';
 import { Page } from '@/components/PageHeader';
 import { CertBadge } from '@/components/semantic/CertBadge';
 import { OwnerChip } from '@/components/semantic/OwnerPicker';
@@ -86,6 +87,9 @@ function Overview() {
 						<p className="mt-1 text-fg-muted">
 							Here's how your ontology is doing
 							{config.environmentLabel ? ` in ${config.environmentLabel}` : ''}.
+						</p>
+						<p className="mt-1 text-fg-muted text-sm">
+							New here? <HelpLink>Read the beginner's guide</HelpLink>
 						</p>
 					</div>
 					<Button variant="secondary" asChild>

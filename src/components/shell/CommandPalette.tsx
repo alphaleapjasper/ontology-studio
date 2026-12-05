@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { Command } from 'cmdk';
 import {
 	ArrowRight,
+	BookOpen,
 	CornerDownLeft,
 	Keyboard,
 	LogOut,
@@ -26,6 +27,7 @@ import { EntityIcon, metaFor } from '@/lib/entities';
 import { modKey, useHotkey } from '@/lib/hotkeys';
 import { ease } from '@/lib/motion';
 import { usePreferences } from '@/lib/preferences';
+import { guideUrl } from '@/lib/runtime-config';
 import { useUi } from '@/lib/ui-store';
 import { accountNav } from './nav';
 import { useVisibleNav } from './Sidebar';
@@ -161,6 +163,16 @@ export function CommandPalette() {
 													<Play /> Run ontology generation
 												</Command.Item>
 											)}
+											<Command.Item
+												value="beginner's guide help learn what is a term glossary"
+												className={itemClass}
+												onSelect={() => {
+													close();
+													window.open(guideUrl(), '_blank', 'noreferrer');
+												}}
+											>
+												<BookOpen /> Open the beginner's guide
+											</Command.Item>
 											<Command.Item
 												value="theme light"
 												className={itemClass}

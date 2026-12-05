@@ -32,6 +32,10 @@ bun run e2e          # Playwright end-to-end + axe accessibility scans
 - **Motion with purpose.** Use the presets in `src/lib/motion.ts`; animations must still make sense with reduced motion.
 - **Words.** Write UI copy in plain, sentence-case English; say what happened and what to do next.
 
+## The beginner's guide
+
+The user guide lives in `docs/guide` and is published to the GitHub wiki with `scripts/publish-wiki.sh`. Write for business users with no technical background, and update it when you change what users see.
+
 ## Commit messages
 
 Use the imperative mood ("Add path finder", not "Added"). Keep the first line under 72 characters.

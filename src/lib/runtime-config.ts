@@ -7,6 +7,8 @@ export interface StudioConfig {
 	environmentLabel?: string;
 	/** Optional URL of the MCP server shown on the Overview "Connect agents" step. */
 	mcpUrl?: string;
+	/** Where the beginner's guide lives. Defaults to the project wiki. */
+	helpUrl?: string;
 }
 
 declare global {
@@ -21,3 +23,11 @@ export const config: StudioConfig = {
 };
 
 export const isDemo = config.mode === 'demo';
+
+const DEFAULT_HELP_URL = 'https://github.com/alphaleapjasper/ontology-studio/wiki';
+
+/** Link to the beginner's guide, optionally to one page of it (e.g. "Reading-the-Graph"). */
+export function guideUrl(page?: string) {
+	const base = (config.helpUrl || DEFAULT_HELP_URL).replace(/\/+$/, '');
+	return page ? `${base}/${page}` : base;
+}

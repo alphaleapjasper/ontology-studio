@@ -26,6 +26,7 @@ import {
 import { usePermission, useUser } from '@/api/hooks/session';
 import { qk } from '@/api/keys';
 import { EmptyState } from '@/components/EmptyState';
+import { HelpLink } from '@/components/HelpLink';
 import { LogoMark } from '@/components/Logo';
 import { InlineEdit } from '@/components/semantic/InlineEdit';
 import { Button } from '@/components/ui/button';
@@ -323,6 +324,9 @@ function Welcome({ onAsk }: { onAsk: (q: string) => void }) {
 				Ask in plain language. Answers use your certified terms and metrics, and always show the SQL behind
 				them.
 			</p>
+			<HelpLink page="Asking-Questions" className="mt-2">
+				Tips for good questions
+			</HelpLink>
 			<div className="mt-8 grid gap-2 text-left @xl:grid-cols-2">
 				{STARTERS.map((st, i) => (
 					<motion.button

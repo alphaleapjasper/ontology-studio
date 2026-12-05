@@ -22,7 +22,9 @@ export default defineConfig(({ mode }) => {
 				configureServer(server) {
 					server.middlewares.use('/config.js', (_req, res) => {
 						res.setHeader('content-type', 'application/javascript');
-						res.end(`window.__STUDIO_CONFIG__=${JSON.stringify({ mode: studioMode })};`);
+						res.end(
+							`window.__STUDIO_CONFIG__=${JSON.stringify({ mode: studioMode, helpUrl: env.STUDIO_HELP_URL || undefined })};`,
+						);
 					});
 				},
 			},

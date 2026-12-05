@@ -9,6 +9,8 @@ on top of [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology).**
 
 Explore the model as an interactive graph, certify definitions in a keyboard-driven review inbox, edit structure on the canvas with reviewable change sets, and ask questions in plain language — all in one fast, accessible app.
 
+**New to ontologies? [Read the beginner's guide](https://github.com/alphaleapjasper/ontology-studio/wiki)** — no technical background needed.
+
 [Quick start](#quick-start) · [Features](#features) · [Live mode](docs/live-mode.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
 ![Ontology Studio graph](docs/screenshots/graph.png)
@@ -108,6 +110,7 @@ bun run api:sync    # refresh the vendored API contract from upstream
 
 ## Documentation
 
+- [Beginner's guide](https://github.com/alphaleapjasper/ontology-studio/wiki) — for business users: what terms, the glossary and the graph mean, and how to use each screen (source in [docs/guide](docs/guide))
 - [Architecture](docs/architecture.md) — how the SPA, gateway and upstream fit together
 - [Live mode](docs/live-mode.md) — deploying next to Auto Ontology, auth and SSO
 - [Change sets](docs/change-sets.md) — how structural edits are published safely

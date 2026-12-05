@@ -38,6 +38,7 @@ import { useSemanticGraph } from '@/api/hooks/graph';
 import { usePermission } from '@/api/hooks/session';
 import type { Certification } from '@/api/types';
 import { FacetFilter } from '@/components/FacetFilter';
+import { HelpLink } from '@/components/HelpLink';
 import { CertBadge, certificationOptions } from '@/components/semantic/CertBadge';
 import { Button } from '@/components/ui/button';
 import { Segmented, Select } from '@/components/ui/controls';
@@ -582,12 +583,16 @@ function Legend({ layer }: { layer: Layer }) {
 		},
 		layer !== 'data' && { swatch: <span className="h-0.5 w-5 rounded bg-e-term" />, label: 'Relates to' },
 		layer === 'hybrid' && {
-			swatch: <span className="h-0 w-5 border-fg-subtle border-t-2 border-dashed" />,
+			swatch: <span className="h-0 w-5 border-e-attribute border-t-2 border-dashed" />,
 			label: 'Represents',
 		},
 		layer !== 'semantic' && {
 			swatch: <span className="h-0.5 w-5 rounded bg-e-table" />,
 			label: 'Foreign key',
+		},
+		layer !== 'semantic' && {
+			swatch: <span className="h-0 w-5 border-fg-subtle border-t-2 border-dotted" />,
+			label: 'Joined in queries',
 		},
 		{
 			swatch: <span className="h-3 w-4 rounded-sm border-2 border-success border-dashed" />,
@@ -612,6 +617,9 @@ function Legend({ layer }: { layer: Layer }) {
 								{i.label}
 							</span>
 						))}
+						<HelpLink page="Reading-the-Graph" className="text-xs">
+							What do these mean?
+						</HelpLink>
 						<button
 							type="button"
 							aria-label="Hide legend"

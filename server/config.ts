@@ -10,6 +10,8 @@ export interface ServerConfig {
 	staticDir: string;
 	environmentLabel?: string;
 	mcpUrl?: string;
+	/** Where the in-app "Beginner's guide" links point. Defaults to the project wiki. */
+	helpUrl?: string;
 	/** Send Strict-Transport-Security (only when Studio is served over HTTPS). */
 	hsts: boolean;
 }
@@ -47,11 +49,12 @@ export function readConfig(env: Record<string, string | undefined>): ServerConfi
 		staticDir: env.STATIC_DIR ?? 'dist',
 		environmentLabel: env.STUDIO_ENVIRONMENT_LABEL || undefined,
 		mcpUrl: env.STUDIO_MCP_URL || undefined,
+		helpUrl: env.STUDIO_HELP_URL || undefined,
 		hsts: env.STUDIO_HSTS === 'true',
 	};
 }
 
 /** The subset of configuration the browser receives through /config.js. Never put secrets here. */
 export function publicConfig(c: ServerConfig) {
-	return { mode: c.mode, environmentLabel: c.environmentLabel, mcpUrl: c.mcpUrl };
+	return { mode: c.mode, environmentLabel: c.environmentLabel, mcpUrl: c.mcpUrl, helpUrl: c.helpUrl };
 }
