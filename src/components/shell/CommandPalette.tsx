@@ -21,7 +21,8 @@ import { useRunCompilation } from '@/api/hooks/compilation';
 import { useGlobalSearch } from '@/api/hooks/search';
 import { authApi, usePermission } from '@/api/hooks/session';
 import { Kbd } from '@/components/ui/badge';
-import { EntityIcon, inspectorKindFor, metaFor } from '@/lib/entities';
+import { useOpenSearchItem } from '@/features/search/open';
+import { EntityIcon, metaFor } from '@/lib/entities';
 import { modKey, useHotkey } from '@/lib/hotkeys';
 import { ease } from '@/lib/motion';
 import { usePreferences } from '@/lib/preferences';
@@ -38,8 +39,8 @@ export function CommandPalette() {
 	const open = useUi((s) => s.commandOpen);
 	const setOpen = useUi((s) => s.setCommandOpen);
 	const setShortcutsOpen = useUi((s) => s.setShortcutsOpen);
-	const inspect = useUi((s) => s.inspect);
 	const navigate = useNavigate();
+	const openItem = useOpenSearchItem();
 	const qc = useQueryClient();
 	const can = usePermission();
 	const groups = useVisibleNav();
@@ -112,27 +113,8 @@ export function CommandPalette() {
 															value={`${h.name} ${h.type} ${h.id} ${h.synonyms?.join(' ') ?? ''}`}
 															className={itemClass}
 															onSelect={() => {
-																const kind = inspectorKindFor(h.type);
 																close();
-																if (h.type === 'Term')
-																	navigate({ to: '/glossary/$termId', params: { termId: h.id } });
-																else if (kind)
-																	inspect({
-																		kind,
-																		id: h.id,
-																		hint: {
-																			schemaId:
-																				kind === 'table' || kind === 'view'
-																					? (h.parent_id ?? undefined)
-																					: undefined,
-																			tableId: kind === 'column' ? (h.parent_id ?? undefined) : undefined,
-																			termId:
-																				kind === 'column-attribute' || kind === 'sql-attribute'
-																					? (h.parent_id ?? undefined)
-																					: undefined,
-																		},
-																	});
-																else navigate({ to: '/catalog', search: { node: h.id } as never });
+																openItem(h, { termPage: true });
 															}}
 														>
 															<EntityIcon type={h.type} boxed />
