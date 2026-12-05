@@ -1,8 +1,8 @@
+import { fileURLToPath } from 'node:url';
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
-import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
@@ -44,6 +44,25 @@ export default defineConfig(({ mode }) => {
 			target: 'es2022',
 			sourcemap: true,
 			chunkSizeWarningLimit: 900,
+			rolldownOptions: {
+				output: {
+					// Stable vendor chunks cache across releases; app code changes don't bust them.
+					advancedChunks: {
+						groups: [
+							{ name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+							{ name: 'tanstack', test: /node_modules[\\/]@tanstack[\\/]/ },
+							{
+								name: 'motion',
+								test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/,
+							},
+							{
+								name: 'ui',
+								test: /node_modules[\\/](@radix-ui|radix-ui|@floating-ui|cmdk|sonner|lucide-react)[\\/]/,
+							},
+						],
+					},
+				},
+			},
 		},
 	};
 });
