@@ -2,7 +2,7 @@
 
 ### Do I need to know SQL or databases to use Ontology Studio?
 
-No. You can look things up, explore the graph, review and certify definitions, organise with owners and tags, and ask questions without any technical knowledge. The only thing that benefits from SQL knowledge is checking the calculation behind a *metric* — and you can ask a colleague to do that part.
+No. You can look things up, explore the graph, review and certify definitions, organise with owners and tags, and ask questions without any technical knowledge. The only thing that benefits from SQL knowledge is checking the calculation behind a _metric_ — and you can ask a colleague to do that part.
 
 ### Can I break anything?
 
@@ -17,11 +17,11 @@ In **demo mode**, nothing is real at all, and **Reset data** starts over.
 
 ### What's the difference between a term and a table?
 
-A **term** is a business idea (*Customer*). A **table** is where facts are physically stored (`customers`). A term *represents* one or more tables. Business people mostly work with terms; tables are the plumbing underneath. See [Key ideas](Key-Ideas.md).
+A **term** is a business idea (_Customer_). A **table** is where facts are physically stored (`customers`). A term _represents_ one or more tables. Business people mostly work with terms; tables are the plumbing underneath. See [Key ideas](Key-Ideas.md).
 
 ### What's the difference between an attribute and a metric?
 
-An **attribute** is a fact you look up: *a customer's credit limit*. A **metric** is a number you calculate across many records: *total revenue*, *number of active customers*.
+An **attribute** is a fact you look up: _a customer's credit limit_. A **metric** is a number you calculate across many records: _total revenue_, _number of active customers_.
 
 ### Why is a term "Partly certified" when its definition is certified?
 

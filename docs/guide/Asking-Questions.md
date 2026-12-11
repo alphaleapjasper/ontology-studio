@@ -10,7 +10,7 @@ When you ask a question, Ask works in three visible steps:
 
 ![Ask working on an answer](images/ask-thinking.png)
 
-1. **Finding the right concepts** — it matches the words in your question to terms in the model. *"Revenue"* becomes the certified **Revenue** metric; *"products"* becomes **Stock Item**.
+1. **Finding the right concepts** — it matches the words in your question to terms in the model. _"Revenue"_ becomes the certified **Revenue** metric; _"products"_ becomes **Stock Item**.
 2. **Writing and checking SQL** — it writes a query using the connections in the model, then checks that every table and column it mentions really exists.
 3. **Running the query** — it runs the query on your data and writes up the answer.
 
@@ -29,14 +29,14 @@ This is why the model matters: Ask can only be as good as the definitions and co
 
 ## Asking good questions
 
-| Instead of… | Try… | Why |
-|---|---|---|
-| *"Sales?"* | *"What was total revenue last quarter?"* | Say what to measure and over what period. |
-| *"Top customers"* | *"Which 10 customers had the highest revenue in 2015?"* | Say how many, ranked by what. |
-| *"Customers in PA"* | *"How many customers are in Pennsylvania?"* | Spell out abbreviations, unless they're in the model's acronyms. |
-| *"Stuff that's low"* | *"Which stock items are below their reorder level?"* | Use the words the model uses. Check the **Glossary** if unsure. |
+| Instead of…          | Try…                                                    | Why                                                              |
+| -------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
+| _"Sales?"_           | _"What was total revenue last quarter?"_                | Say what to measure and over what period.                        |
+| _"Top customers"_    | _"Which 10 customers had the highest revenue in 2015?"_ | Say how many, ranked by what.                                    |
+| _"Customers in PA"_  | _"How many customers are in Pennsylvania?"_             | Spell out abbreviations, unless they're in the model's acronyms. |
+| _"Stuff that's low"_ | _"Which stock items are below their reorder level?"_    | Use the words the model uses. Check the **Glossary** if unsure.  |
 
-You can ask follow-up questions in the same conversation, such as *"Now split that by customer category"*.
+You can ask follow-up questions in the same conversation, such as _"Now split that by customer category"_.
 
 ## Conversations
 
@@ -49,12 +49,12 @@ You can ask follow-up questions in the same conversation, such as *"Now split th
 
 A bad answer is useful: it shows you what to fix in the model.
 
-| What you see | Likely cause | What to do |
-|---|---|---|
-| It used the wrong concept (step 1) | A term's definition or synonyms are unclear | Improve the definition so it uses the words people say; ask an admin to teach the missing word through **Semantic input** |
-| It couldn't connect two things | A missing connection | Check with the [path finder](Reading-the-Graph.md#how-are-two-concepts-connected-path-finder); ask an admin or the owner to add the link |
-| The number is calculated the wrong way | A metric is missing or wrong | Add or fix the metric on the term's **Metrics** tab |
-| "I couldn't map your question to any term" | The concept isn't in the model yet | Add it as a term (see [Improving the model](Improving-the-Model.md)) |
+| What you see                               | Likely cause                                | What to do                                                                                                                               |
+| ------------------------------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| It used the wrong concept (step 1)         | A term's definition or synonyms are unclear | Improve the definition so it uses the words people say; ask an admin to teach the missing word through **Semantic input**                |
+| It couldn't connect two things             | A missing connection                        | Check with the [path finder](Reading-the-Graph.md#how-are-two-concepts-connected-path-finder); ask an admin or the owner to add the link |
+| The number is calculated the wrong way     | A metric is missing or wrong                | Add or fix the metric on the term's **Metrics** tab                                                                                      |
+| "I couldn't map your question to any term" | The concept isn't in the model yet          | Add it as a term (see [Improving the model](Improving-the-Model.md))                                                                     |
 
 Administrators can see every question asked, and how it was answered, under **Usage analytics** — a great source of ideas for what to improve next.
 

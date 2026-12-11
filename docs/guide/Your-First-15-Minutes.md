@@ -1,6 +1,6 @@
 # Your first 15 minutes
 
-A guided tour using the demo company, *Wide World Importers*. Follow along in demo mode: nothing you do can break anything, and **Reset data** in the purple banner puts everything back.
+A guided tour using the demo company, _Wide World Importers_. Follow along in demo mode: nothing you do can break anything, and **Reset data** in the purple banner puts everything back.
 
 You'll learn to: read the Overview, look up a term, see how it connects on the graph, certify something, and ask a question.
 
@@ -12,10 +12,10 @@ The **Overview** is your home page.
 
 ![The Overview page](images/overview.png)
 
-1. **The menu.** *Model* is where the dictionary lives, *Use* is where you get answers, *Govern* is for organising, and *Administer* is for setup.
+1. **The menu.** _Model_ is where the dictionary lives, _Use_ is where you get answers, _Govern_ is for organising, and _Administer_ is for setup.
 2. **The checklist.** Five steps from an empty system to a trusted model. The highlighted step is what to do next.
 3. **Search or jump to…** — find anything, from any page. Shortcut: **Ctrl K** (Windows) or **⌘ K** (Mac).
-4. **Model status.** *Model up to date* means the AI isn't currently generating anything.
+4. **Model status.** _Model up to date_ means the AI isn't currently generating anything.
 5. **How big the model is:** business terms, attributes, metrics and relationships.
 6. **Waiting for review** — the uncertified terms that would help most if someone checked them.
 
@@ -24,8 +24,8 @@ The **Overview** is your home page.
 ## 2. Look up a term (3 minutes)
 
 1. Click **Glossary** in the menu.
-2. Type **client** in the search box. *Customer* appears, because "Client" is one of its synonyms.
-3. Click **Customer**. A details panel opens on the right. Read its definition, see who owns it (*Sales Analytics*), and scroll to see its attributes — *Customer name*, *Credit limit* and so on.
+2. Type **client** in the search box. _Customer_ appears, because "Client" is one of its synonyms.
+3. Click **Customer**. A details panel opens on the right. Read its definition, see who owns it (_Sales Analytics_), and scroll to see its attributes — _Customer name_, _Credit limit_ and so on.
 4. Click **Open full page** at the top of the panel (the square with an arrow) for the term's full page.
 
 **Notice:** under each attribute there's a grey technical name like `customers.creditlimit`. That's where the fact actually lives: the `creditlimit` column of the `customers` table.
@@ -36,8 +36,8 @@ The **Overview** is your home page.
 
 1. On Customer's page, click **View in graph**. The graph opens, focused on Customer.
 2. Choose **Terms + tables** at the top left to see where the data lives.
-3. Find the dashed teal line from *Customer* to the `customers` table: that's **Represents**, meaning Customer data is stored there.
-4. The purple lines go to related concepts: *Order*, *Invoice*, *Customer Category*, *Buying Group*…
+3. Find the dashed teal line from _Customer_ to the `customers` table: that's **Represents**, meaning Customer data is stored there.
+4. The purple lines go to related concepts: _Order_, _Invoice_, _Customer Category_, _Buying Group_…
 5. Click **2 hops** at the top to see one step further out. Click **×** to see everything.
 
 Want the full explanation of what's on screen? See [Reading the graph](Reading-the-Graph.md).
@@ -65,7 +65,7 @@ More on this: [Reviewing and certifying](Reviewing-and-Certifying.md).
 3. Watch the steps: it finds the right concepts, writes and checks a query, then runs it.
 4. Read the answer and the chart. Click **SQL** to see the exact calculation it used, or **CSV** to download the numbers for a spreadsheet.
 
-Try your own question next, for example *"How many customers are on credit hold?"*. (In demo mode, only a few questions have real-looking answers; on a real system you can ask anything your model covers.)
+Try your own question next, for example _"How many customers are on credit hold?"_. (In demo mode, only a few questions have real-looking answers; on a real system you can ask anything your model covers.)
 
 More on this: [Asking questions](Asking-Questions.md).
 

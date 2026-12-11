@@ -39,14 +39,14 @@ This is where you run the AI that drafts the model.
 - **Recent runs** shows when it ran, how long it took, and whether it worked.
 - **Feature flags** switch optional abilities on or off, with a short explanation of each. A few worth knowing:
 
-| Flag | In plain English |
-|---|---|
+| Flag                        | In plain English                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
 | **Query history ingestion** | Learn from the queries your company already runs. Gives better connections and suggested metrics. |
-| **Foreign key inference** | Guess links between tables that IT never formally declared. |
-| **PII detection** | Spot personal information such as names and emails. |
-| **Metric suggestions** | Suggest calculations based on how people already add things up. |
-| **Charts in answers** | Let Ask draw charts. |
-| **Clarifying questions** | Let Ask ask a follow-up when a question is ambiguous. |
+| **Foreign key inference**   | Guess links between tables that IT never formally declared.                                       |
+| **PII detection**           | Spot personal information such as names and emails.                                               |
+| **Metric suggestions**      | Suggest calculations based on how people already add things up.                                   |
+| **Charts in answers**       | Let Ask draw charts.                                                                              |
+| **Clarifying questions**    | Let Ask ask a follow-up when a question is ambiguous.                                             |
 
 - **Reset & regenerate** throws away the AI's draft for a database and starts again. It's destructive, so you'll be asked to type a confirmation. Use it only if a draft has gone badly wrong.
 
@@ -54,10 +54,10 @@ This is where you run the AI that drafts the model.
 
 ## Semantic input
 
-Teach the AI your company's vocabulary *before* it drafts.
+Teach the AI your company's vocabulary _before_ it drafts.
 
-- **Acronyms** — e.g. `ARR` = *Annual recurring revenue*, `CUST` = *Customer*. Type the acronym and its meaning, then click **Add**.
-- **Instructions** — plain-English rules the AI follows on every run, one rule each. For example: *"Treat tables starting with stg_ as staging; don't create terms for them."* or *"Our customers are called members."*
+- **Acronyms** — e.g. `ARR` = _Annual recurring revenue_, `CUST` = _Customer_. Type the acronym and its meaning, then click **Add**.
+- **Instructions** — plain-English rules the AI follows on every run, one rule each. For example: *"Treat tables starting with stg_ as staging; don't create terms for them."* or _"Our customers are called members."_
 
 Changes apply from the next generation run.
 
@@ -66,17 +66,17 @@ Changes apply from the next generation run.
 ## Users & invites
 
 - **Invite people** — enter their email and choose a role. Studio creates a one-time **link** for you to send them; it expires after 7 days.
-- **Roles:** a *Viewer* can read everything, ask questions, and edit what their team owns. An *Admin* can do everything.
+- **Roles:** a _Viewer_ can read everything, ask questions, and edit what their team owns. An _Admin_ can do everything.
 - From the **⋯** menu next to a person you can create a **password reset link** or **remove** them.
 - **Pending links** shows invitations and reset links that haven't been used yet; you can revoke them.
 
-Use **Owners & groups** (under *Govern*) to put people into teams, which can then own parts of the model.
+Use **Owners & groups** (under _Govern_) to put people into teams, which can then own parts of the model.
 
 ---
 
 ## Single sign-on
 
-Let people sign in with your company login (Okta, Microsoft Entra ID, Google Workspace and similar) instead of a separate password. Click **Add provider** and enter the details from your IT team; Studio checks the issuer address for you. The page also shows the *redirect URI* IT needs to register on their side.
+Let people sign in with your company login (Okta, Microsoft Entra ID, Google Workspace and similar) instead of a separate password. Click **Add provider** and enter the details from your IT team; Studio checks the issuer address for you. The page also shows the _redirect URI_ IT needs to register on their side.
 
 ---
 
@@ -91,7 +91,7 @@ Let people sign in with your company login (Okta, Microsoft Entra ID, Google Wor
 
 Every question asked — in Studio, through the API, or by an AI assistant — with who asked, whether it was answered with real data, how long it took, the answer and the calculation. Click a row for details, or export to a spreadsheet.
 
-Look for questions answered *without SQL*, or answers people complained about: they point to terms, connections or metrics worth adding or fixing.
+Look for questions answered _without SQL_, or answers people complained about: they point to terms, connections or metrics worth adding or fixing.
 
 ---
 
