@@ -2,9 +2,9 @@
 
 There are two kinds of changes, and Ontology Studio handles them differently:
 
-| Kind | Examples | How it works |
-|---|---|---|
-| **Small edits** | Fix a name or definition, change the owner, add a tag, certify something, add a metric | Takes effect immediately. A message with **Undo** appears. |
+| Kind                   | Examples                                                                                | How it works                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Small edits**        | Fix a name or definition, change the owner, add a tag, certify something, add a metric  | Takes effect immediately. A message with **Undo** appears.                                 |
 | **Structural changes** | Add a new term, delete a term, rename a term, connect a term to a table, disconnect one | Collected in a list first, checked, then published together. You can roll back afterwards. |
 
 ---
@@ -60,7 +60,7 @@ Nothing has changed yet: each of these is added to your list of pending changes.
 ![Publishing changes](images/publish.png)
 
 4. Read the summary: terms added, renamed and removed; connections and attributes added or removed. **Anything removed is deleted**, including the metrics of deleted terms — the summary warns you.
-5. Optionally give this set of changes a label, such as *"Q3 workshop fixes"*.
+5. Optionally give this set of changes a label, such as _"Q3 workshop fixes"_.
 6. Click **Publish**.
 
 Your pending changes are kept in your browser until you publish or discard them, so you can come back to them later.
@@ -78,7 +78,7 @@ Restoring puts the affected part of the model back exactly as it was before that
 
 ## Things you can't change here
 
-- **Synonyms** are suggested by the AI during generation and can't be edited in Studio yet. If one is missing, tell an administrator: they can add guidance under **Semantic input** (an acronym, or an instruction such as *"Customers are also called clients"*) so the next generation picks it up.
+- **Synonyms** are suggested by the AI during generation and can't be edited in Studio yet. If one is missing, tell an administrator: they can add guidance under **Semantic input** (an acronym, or an instruction such as _"Customers are also called clients"_) so the next generation picks it up.
 - **Connections between two tables** (foreign keys) come from your database. Ask IT to change those.
 
 ---
